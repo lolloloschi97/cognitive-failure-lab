@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+
+  --color-navy-950: #071530;
+  --color-navy-900: #0b1f3f;
+  --color-navy-800: #12305f;
+  --color-navy-700: #1b4580;
+  --color-navy-600: #2a5ea3;
+  --color-navy-100: #dde6f3;
+  --color-navy-50: #eef3fa;
+  --color-ink: #0f1b2e;
+  --color-mist: #f3f5f8;
+  --color-line: #d9dfe8;
+  --color-alert: #c62a3a;
+  --color-alert-soft: #fbe9eb;
+  --color-warn: #b7791f;
+  --color-warn-soft: #fbf1dd;
+  --color-ok: #1f7a4d;
+  --color-ok-soft: #e4f3ea;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button { font-family: inherit; touch-action: manipulation; }
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(11,31,63,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11,31,63,.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* slider */
+input[type="range"].rng {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer;
+}
+input[type="range"].rng::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: var(--track, #d9dfe8); }
+input[type="range"].rng::-moz-range-track { height: 8px; border-radius: 999px; background: var(--track, #d9dfe8); }
+input[type="range"].rng::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--thumb, #0b1f3f); box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+input[type="range"].rng::-moz-range-thumb {
+  width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--thumb, #0b1f3f); box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+input[type="range"].rng:disabled { cursor: not-allowed; }
+
+@keyframes shake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-3px,2px)} 40%{transform:translate(3px,-2px)} 60%{transform:translate(-2px,-3px)} 80%{transform:translate(2px,3px)} }
+.shake { animation: shake .18s linear infinite; }
+@keyframes blink { 50% { opacity: .25 } }
+.blink { animation: blink 1s steps(2) infinite; }
+
+/* stampa certificato */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: #fff !important; }
+  header, .no-print { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  #certificate-wrap { height: 297mm !important; width: 210mm !important; }
+  #certificate { box-shadow: none !important; --tw-ring-shadow: 0 0 #0000 !important; transform: none !important; width: 794px !important; height: 1123px !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@keyframes eq {
+  from { transform: scaleY(calc(var(--amp, .3) * .2)); }
+  to { transform: scaleY(var(--amp, .3)); }
+}
+.eq-bar { transform-origin: bottom; animation: eq .5s ease-in-out infinite alternate; }
