@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { motion } from 'framer-motion'
+import { sfx } from '../lib/sound'
 import { Award, Gavel, RotateCcw, ScrollText } from 'lucide-react'
 import { LogoLockup } from './Logo'
 import { Button, Card, Eyebrow, Meter, Stamp, cx } from './ui'
@@ -44,6 +46,10 @@ export function Report({ data, onAppeal, onCertificate, onRestart }: {
   onRestart: () => void
 }) {
   const { score } = data
+  useEffect(() => {
+    const t = setTimeout(sfx.verdict, 500)
+    return () => clearTimeout(t)
+  }, [])
   return (
     <div className="space-y-4">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>

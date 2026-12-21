@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Phone, PhoneOff, User } from 'lucide-react'
 import { CALL, MEDIA } from '../config'
 import { media } from '../lib/media'
+import { sfx, startRingtone } from '../lib/sound'
 import { FeedbackBox } from './ui'
 
 type Phase = 'ringing' | 'talking' | 'accepted' | 'rejected'
@@ -11,6 +12,20 @@ export function CallOverlay({ onDone }: { onDone: (d: 'accept' | 'reject') => vo
   const [phase, setPhase] = useState<Phase>('ringing')
   const [lines, setLines] = useState(0)
   const [secs, setSecs] = useState(0)
+
+  useEffect(() => {
+    if (phase !== 'ringing') return
+    return startRingtone()
+  }, [phase])
+
+  useEffect(() => {
+    if (phase === 'talking') sfx.connect()
+    if (phase === 'accepted' || phase === 'rejected') sfx.hangup()
+  }, [phase])
+
+  useEffect(() => {
+    if (phase === 'talking' && lines > 0) sfx.blip(CALL.conversation[lines - 1]?.who === 'Candidato')
+  }, [phase, lines])
 
   useEffect(() => {
     if (phase !== 'talking') return

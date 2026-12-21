@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { MessageCircle } from 'lucide-react'
+import { sfx } from '../lib/sound'
 
 export function Notification({ text, seconds, onClose }: { text: string; seconds: number; onClose: () => void }) {
   const cb = useRef(onClose)
   cb.current = onClose
+  useEffect(() => sfx.notify(), [])
   useEffect(() => {
     const t = setTimeout(() => cb.current(), seconds * 1000)
     return () => clearTimeout(t)

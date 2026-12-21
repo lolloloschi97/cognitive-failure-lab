@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, BatteryCharging, Briefcase, FileText, Glasses, Hand, Layers, ScanSearch, Shirt, Snowflake, Waves } from 'lucide-react'
 import type { SuitcaseQuestion as SC, AnswerRecord } from '../lib/types'
+import { sfx } from '../lib/sound'
 import { QuestionFrame } from './QuestionFrame'
 import { ScrollAnchor } from './ScrollAnchor'
 import { Button, FeedbackBox, cx } from './ui'
@@ -25,15 +26,18 @@ export function SuitcaseQuestion({ q, number, total, onAnswer, onNext }: {
 
   const toggle = (id: string) => {
     if (phase !== 'select') return
+    sfx.select()
     setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
   }
 
   const confirm = () => {
     setPacked(sel)
     setPhase('scanning')
+    sfx.scan()
     setTimeout(() => {
       setPhase('correcting')
       if (hadSweater) {
+        sfx.override()
         // dopo un momento di sospensione il sistema rimuove il maglione
         setTimeout(() => {
           setPacked((p) => p.filter((x) => x !== q.protectedItemId))

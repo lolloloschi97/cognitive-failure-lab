@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Radio, Volume1, Volume2 } from 'lucide-react'
 import type { AnswerRecord, RadioQuestion as RQ } from '../lib/types'
+import { sfx } from '../lib/sound'
 import { QuestionFrame } from './QuestionFrame'
 import { ScrollAnchor } from './ScrollAnchor'
 import { Button, FeedbackBox, cx } from './ui'
@@ -25,6 +26,7 @@ export function RadioQuestion({ q, number, total, onAnswer, onNext }: {
     const from = vol
     setPhase('override')
     setTimeout(() => {
+      sfx.override()
       tween(from, q.forcedValue, 1300, setVol, () => {
         setPhase('done')
         onAnswer({ value: from })

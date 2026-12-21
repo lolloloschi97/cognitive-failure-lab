@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react'
 import { MEDIA, PROCESSING_LINES, PROCESSING_STEP_MS } from '../config'
 import { media } from '../lib/media'
+import { sfx } from '../lib/sound'
 import { Eyebrow, cx } from './ui'
 
 function NeuralPair({ phase }: { phase: number }) {
@@ -33,6 +34,14 @@ export function Processing({ onDone }: { onDone: () => void }) {
     const t = setTimeout(() => setN((x) => x + 1), PROCESSING_STEP_MS)
     return () => clearTimeout(t)
   }, [n, onDone])
+
+  useEffect(() => {
+    const l = PROCESSING_LINES[n]
+    if (!l) return
+    if (l.tone === 'bad') sfx.result('bad')
+    else if (l.tone === 'ok') sfx.result('ok')
+    else sfx.tick()
+  }, [n])
 
   const pct = Math.min(100, Math.round((n / PROCESSING_LINES.length) * 100))
   const neuronPhase = n < 2 ? 0 : n < 4 ? 1 : n < 5 ? 2 : 3

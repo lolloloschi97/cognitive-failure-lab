@@ -2,6 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react'
 import type { Tone } from '../lib/types'
+import { sfx } from '../lib/sound'
 
 export function cx(...a: (string | false | null | undefined)[]) {
   return a.filter(Boolean).join(' ')
@@ -11,6 +12,7 @@ export function Button({
   variant = 'primary',
   className,
   children,
+  onClick,
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'ghost' | 'danger' | 'light' }) {
   const styles = {
@@ -22,6 +24,10 @@ export function Button({
   return (
     <button
       {...rest}
+      onClick={(e) => {
+        sfx.tap()
+        onClick?.(e)
+      }}
       className={cx(
         'min-h-14 w-full rounded-xl px-5 py-3.5 text-[15.5px] font-semibold tracking-wide transition-all duration-150 active:scale-[.985] disabled:cursor-not-allowed flex items-center justify-center gap-2',
         styles,

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { AnimatePresence, motion, animate } from 'framer-motion'
-import { RotateCcw } from 'lucide-react'
+import { RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { isMuted, setMuted, sfx, subscribeMuted } from '../lib/sound'
 import { LogoMark } from './Logo'
 import { INSTITUTE } from '../config'
 import { cx } from './ui'
@@ -28,6 +29,7 @@ interface Props {
 
 export function Shell({ children, progress, moduleLabel, score, scoreDelta, onRestart, dark }: Props) {
   const [confirm, setConfirm] = useState(false)
+  const muted = useSyncExternalStore(subscribeMuted, isMuted)
   return (
     <div className={cx('min-h-dvh bg-grid', dark && 'bg-navy-950')}>
       <header className="no-print sticky top-0 z-30 border-b border-line/80 bg-white/90 backdrop-blur">
@@ -62,6 +64,16 @@ export function Shell({ children, progress, moduleLabel, score, scoreDelta, onRe
               </AnimatePresence>
             </div>
           )}
+          <button
+            aria-label={muted ? 'Attiva i suoni' : 'Disattiva i suoni'}
+            onClick={() => {
+              setMuted(!muted)
+              if (muted) sfx.tap()
+            }}
+            className="grid size-10 place-items-center rounded-lg border border-line bg-white text-navy-700 active:bg-navy-50"
+          >
+            {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+          </button>
           <button
             aria-label="Riavvia il test"
             onClick={() => setConfirm(true)}

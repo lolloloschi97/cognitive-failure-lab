@@ -8,6 +8,7 @@ import { CallOverlay } from './CallOverlay'
 import { ScrollAnchor } from './ScrollAnchor'
 import { Button, FeedbackBox, Stamp, cx } from './ui'
 import { CALL, EXHIBITS } from '../config'
+import { sfx } from '../lib/sound'
 import { Exhibit } from './Exhibit'
 
 interface Props {
@@ -43,6 +44,9 @@ export function StandardQuestion({ q, number, total, onAnswer, onNext, nextLabel
     }
     if (call === 'ringing') return
     setSelected(id)
+    sfx.select()
+    const tn = q.options.find((o) => o.id === id)?.tone
+    if (tn) setTimeout(() => sfx.result(tn), 260)
     onAnswer({ optionId: id, call: callDecision })
   }
 

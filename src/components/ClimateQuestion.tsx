@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Fan, Minus, Plus, Snowflake, Thermometer } from 'lucide-react'
 import type { AnswerRecord, ClimateQuestion as CQ } from '../lib/types'
+import { sfx } from '../lib/sound'
 import { QuestionFrame } from './QuestionFrame'
 import { ScrollAnchor } from './ScrollAnchor'
 import { Button, FeedbackBox, cx } from './ui'
@@ -28,6 +29,7 @@ export function ClimateQuestion({ q, number, total, onAnswer, onNext }: {
     setPhase('override')
     const from = temp
     setTimeout(() => {
+      sfx.override()
       tween(from, q.forcedValue, 1800, setTemp)
       tween(88, 4, 3000, setComfort, () => {
         setPhase('done')
